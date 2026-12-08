@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .telegram-float {
             position: fixed;
             bottom: 30px;
-            right: 30px; /* يظهر على اليمين */
+            left: 50%; /* توسيط الزر أفقياً */
             padding: 10px 20px;
             background-color: #24A1DE;
             border-radius: 50px;
@@ -30,10 +30,23 @@ document.addEventListener("DOMContentLoaded", function() {
             box-shadow: 0 4px 15px rgba(36, 161, 222, 0.4);
             z-index: 99999;
             transition: all 0.3s ease;
+            /* دمج التوسيط مع حركة الطفو */
             animation: floatAnim 2.5s infinite ease-in-out;
             text-decoration: none;
             font-family: 'Cairo', 'Tajawal', sans-serif;
         }
+        
+        /* تأثير النبض (الهالة المتحركة حول الزر) */
+        .telegram-float::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50px;
+            background-color: #24A1DE;
+            z-index: -1;
+            animation: pulseAnim 2s infinite ease-out;
+        }
+
         .telegram-float svg {
             width: 24px;
             height: 24px;
@@ -43,21 +56,33 @@ document.addEventListener("DOMContentLoaded", function() {
             font-weight: 700;
             font-size: 16px;
         }
+        
+        /* التأثير عند مرور الماوس */
         .telegram-float:hover {
             animation: none;
-            transform: scale(1.05) translateY(-5px);
+            /* الحفاظ على التوسيط مع تأثير التكبير */
+            transform: translateX(-50%) translateY(-5px) scale(1.05);
             background-color: #1c87c0;
             box-shadow: 0 6px 20px rgba(36, 161, 222, 0.6);
         }
+
+        /* حركة الطفو (لأعلى ولأسفل) مع الحفاظ على التوسيط */
         @keyframes floatAnim {
-            0% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-            100% { transform: translateY(0); }
+            0% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-12px); }
+            100% { transform: translateX(-50%) translateY(0); }
         }
+
+        /* حركة النبض (الهالة) */
+        @keyframes pulseAnim {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        
+        /* تعديلات للجوال */
         @media (max-width: 600px) {
             .telegram-float {
                 bottom: 20px;
-                right: 20px;
                 padding: 8px 15px;
             }
             .telegram-float span {
